@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace CursoEFCore.Data.Configurations
 {
+    // Teoria (Fluent API): docs/04-mapeamento.md
     public class ProdutoConfiguration : IEntityTypeConfiguration<Produto>
     {
         public void Configure(EntityTypeBuilder<Produto> builder)
@@ -13,7 +14,7 @@ namespace CursoEFCore.Data.Configurations
             builder.Property(p => p.CodigoBarras).HasColumnType("VARCHAR(14)").IsRequired();
             builder.Property(p => p.Descricao).HasColumnType("VARCHAR(60)");
             builder.Property(p => p.Valor).IsRequired();
-            builder.Property(p => p.TipoProduto).HasConversion<string>(); //TipoProduto é um enum e por isso HasConversion converte o valor em string
+            builder.Property(p => p.TipoProduto).HasConversion<string>(); //TipoProduto Ã© um enum e por isso HasConversion converte o valor em string
         }
     }
 }

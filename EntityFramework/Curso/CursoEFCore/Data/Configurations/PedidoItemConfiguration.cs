@@ -4,13 +4,14 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace CursoEFCore.Data.Configurations
 {
+    // Teoria (Fluent API): docs/04-mapeamento.md
     public class PedidoItemConfiguration : IEntityTypeConfiguration<PedidoItem>
     {
         public void Configure(EntityTypeBuilder<PedidoItem> builder)
         {
             builder.ToTable("PedidoItens");
             builder.HasKey(p => p.Id);
-            builder.Property(p => p.Quantidade).HasDefaultValue(0).IsRequired(); //Coloca um valor padrão caso não tenha
+            builder.Property(p => p.Quantidade).HasDefaultValue(0).IsRequired(); //Coloca um valor padrÃ£o caso nÃ£o tenha
             builder.Property(p => p.Valor).HasDefaultValue(0).IsRequired();
             builder.Property(p => p.Desconto).HasDefaultValue(0).IsRequired();
         }

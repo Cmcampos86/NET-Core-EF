@@ -8,6 +8,7 @@ namespace CursoEFCore
     {
         static void Main(string[] args)
         {
+            //Teoria: docs/05-migrations.md#aplicar-via-código-só-desenvolvimento
             //Outra forma de executar o Migration
             //Forma utilizada em desenvolvimento e não em produção
             //using var db = new CursoEFCore.Data.ApplicationContext();
@@ -24,6 +25,7 @@ namespace CursoEFCore
             RemoverRegistro();
         }
 
+        // Teoria: docs/06-crud.md#inserir
         private static void InserirDados()
         {
             var produto = new Produto
@@ -55,6 +57,7 @@ namespace CursoEFCore
             Console.WriteLine($"Total Registro(s): {registros}");
         }
 
+        // Teoria: docs/06-crud.md#em-massa
         private static void InserirDadosEmMassa()
         {
             var produto = new Produto
@@ -105,6 +108,7 @@ namespace CursoEFCore
             Console.WriteLine($"Total Registro(s): {registros}");
         }
 
+        // Teoria: docs/06-crud.md#consultar
         private static void ConsultarDados()
         {
             using var db = new Data.ApplicationContext();
@@ -122,6 +126,7 @@ namespace CursoEFCore
             }
         }
 
+        // Teoria: docs/06-crud.md#com-filhos
         private static void CadastrarPedido()
         {
             using var db = new Data.ApplicationContext();
@@ -154,6 +159,7 @@ namespace CursoEFCore
             db.SaveChanges();
         }
 
+        // Teoria: docs/06-crud.md#carregamento-adiantado-eager-loading
         private static void ConsultarPedidoCarregamentoAdiantado()
         {
             using var db = new Data.ApplicationContext();
@@ -166,6 +172,7 @@ namespace CursoEFCore
             Console.WriteLine($"Consultando pedidos: {pedidos.Count}");
         }
 
+        // Teoria: docs/06-crud.md#atualizar
         private static void AtualizarDados()
         {
             using var db = new Data.ApplicationContext();
@@ -193,6 +200,7 @@ namespace CursoEFCore
             db.SaveChanges();
         }
 
+        // Teoria: docs/06-crud.md#remover
         private static void RemoverRegistro()
         {
             using var db = new Data.ApplicationContext();

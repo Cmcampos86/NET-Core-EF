@@ -3,12 +3,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CursoEFCore.Domain
 {
-    [Table("Clientes")] //A tabela ser· gravada com esse nome
+    // Exemplo de Data Annotations. Compara√ß√£o com Fluent API: docs/04-mapeamento.md
+    [Table("Clientes")] //A tabela ser√° gravada com esse nome
     public class Cliente
     {
-        [Key] //Chave prim·ria
+        [Key] //Chave prim√°ria
         public int Id { get; set; }
-        [Required] //Propriedade obrigatÛria
+        [Required] //Propriedade obrigat√≥ria
         public string Nome { get; set; }
         [Column("Phone")] //Vai gerar o campo como Phone
         public string Telefone { get; set; }

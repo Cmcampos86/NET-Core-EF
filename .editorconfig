@@ -1,0 +1,5 @@
+root = true
+
+# Garante que o Visual Studio salve em UTF-8 (evita acentos quebrados no GitHub)
+[*]
+charset = utf-8
