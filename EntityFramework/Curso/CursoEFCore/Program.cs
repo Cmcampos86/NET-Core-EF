@@ -8,13 +8,10 @@ namespace CursoEFCore
     {
         static void Main(string[] args)
         {
-            //Teoria: docs/05-migrations.md#aplicar-via-código-só-desenvolvimento
-            //Outra forma de executar o Migration
-            //Forma utilizada em desenvolvimento e não em produção
+            // Teoria: docs/05-migrations.md#aplicar-via-código-só-desenvolvimento
             //using var db = new CursoEFCore.Data.ApplicationContext();
-
-            //db.Database.Migrate(); //Executa uma migration
-            //var existe = db.Database.GetPendingMigrations().Any(); //Verifica migrações pendentes
+            //db.Database.Migrate();
+            //var existe = db.Database.GetPendingMigrations().Any();
 
             //InserirDados();
             //InserirDadosEmMassa();
@@ -39,21 +36,12 @@ namespace CursoEFCore
 
             using var db = new Data.ApplicationContext();
 
-            //Mesmo tendo 4 formas de adicionar um registro, o EF rastreia a instância e dessa forma somente um registro é inserido e não quatro
+            //db.Produtos.Add(produto);                    // Forma 1
+            //db.Set<Produto>().Add(produto);              // Forma 2
+            //db.Entry(produto).State = EntityState.Added; // Forma 3
+            db.Add(produto);                               // Forma 4
 
-            ////Forma 1 de adicionar no modelo de dados
-            //db.Produtos.Add(produto); //Indicado a usar
-
-            ////Forma 2 de adicionar no modelo de dados
-            //db.Set<Produto>().Add(produto); //Indicado a usar
-
-            ////Forma 3 de adicionar no modelo de dados
-            //db.Entry(produto).State = EntityState.Added; 
-
-            //Forma 4 de adicionar no modelo de dados
-            db.Add(produto);
-
-            var registros = db.SaveChanges(); //Salva os registros no Banco
+            var registros = db.SaveChanges();
             Console.WriteLine($"Total Registro(s): {registros}");
         }
 
@@ -100,8 +88,8 @@ namespace CursoEFCore
 
 
             using var db = new Data.ApplicationContext();
-            //db.AddRange(produto, cliente); // Passa as duas instancia inserindo um registro de cada
-            db.Set<Cliente>().AddRange(listaClientes); //Passa a lista por conta do Range
+            //db.AddRange(produto, cliente);
+            db.Set<Cliente>().AddRange(listaClientes);
             //db.Clientes.AddRange(listaClientes);
 
             var registros = db.SaveChanges();
@@ -121,7 +109,7 @@ namespace CursoEFCore
             foreach (var cliente in consultaPorMetodo)
             {
                 Console.WriteLine($"Consultando Cliente: {cliente.Id}");
-                //db.Clientes.Find(cliente.Id); //Consulta os objetos que estão em memória
+                //db.Clientes.Find(cliente.Id);
                 db.Clientes.FirstOrDefault(p => p.Id == cliente.Id);
             }
         }
@@ -165,8 +153,8 @@ namespace CursoEFCore
             using var db = new Data.ApplicationContext();
             var pedidos = db
                 .Pedidos
-                .Include(p => p.Itens) //Propriedade da lista de ItemPedido
-                    .ThenInclude(p => p.Produto) //Propriedade Produto de Pedido
+                .Include(p => p.Itens)
+                    .ThenInclude(p => p.Produto)
                 .ToList();
 
             Console.WriteLine($"Consultando pedidos: {pedidos.Count}");
@@ -176,27 +164,28 @@ namespace CursoEFCore
         private static void AtualizarDados()
         {
             using var db = new Data.ApplicationContext();
+
+            // Conectado
             //var cliente = db.Clientes.Find(1);
             //cliente.Nome = "Cliente Alterado Passo 2";
+            //db.Entry(cliente).State = EntityState.Modified;
 
-            //db.Entry(cliente).State = EntityState.Modified; //Modo de rastreamento. Informa que é uma alteração
-
+            // Desconectado
             var cliente = new Cliente
             {
                 Id = 1
             };
 
-            //Não é feita a consulta no banco de dados para busca o cliente (Forma desconectada)
             var clienteDesconectado = new
             {
                 Nome = "Cliente Desconectado Passo 3",
                 Telefone = "7966669999"
             };
 
-            db.Attach(cliente); //Rastreamento (Desconectado)
+            db.Attach(cliente);
             db.Entry(cliente).CurrentValues.SetValues(clienteDesconectado);
 
-            //db.Clientes.Update(cliente); //Essa forma atualiza todos os campos mesmo que não sofreram alteração. Nâo utilizar para que somente a informação mudada seja alterada no banco de dados
+            //db.Clientes.Update(cliente); // Evitar: atualiza todas as colunas
             db.SaveChanges();
         }
 
@@ -205,13 +194,12 @@ namespace CursoEFCore
         {
             using var db = new Data.ApplicationContext();
 
-            //var cliente = db.Clientes.Find(2); //Utiliza para pesquisa a chave primária
-            var cliente = new Cliente { Id = 3 }; //Forma desconectada
+            //var cliente = db.Clientes.Find(2);  // Conectado
+            var cliente = new Cliente { Id = 3 }; // Desconectado
 
-            //db.Clientes.Remove(cliente); //Forma 1 de delete
-            //db.Remove(cliente);  //Forma 2 de delete
-
-            db.Entry(cliente).State = EntityState.Deleted; //Forma 3 de delete
+            //db.Clientes.Remove(cliente);                     // Forma 1
+            //db.Remove(cliente);                              // Forma 2
+            db.Entry(cliente).State = EntityState.Deleted;     // Forma 3
 
             db.SaveChanges();
         }

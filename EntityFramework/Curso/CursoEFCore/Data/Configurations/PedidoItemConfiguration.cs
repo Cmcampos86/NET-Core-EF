@@ -11,7 +11,7 @@ namespace CursoEFCore.Data.Configurations
         {
             builder.ToTable("PedidoItens");
             builder.HasKey(p => p.Id);
-            builder.Property(p => p.Quantidade).HasDefaultValue(0).IsRequired(); //Coloca um valor padrão caso não tenha
+            builder.Property(p => p.Quantidade).HasDefaultValue(0).IsRequired();
             builder.Property(p => p.Valor).HasDefaultValue(0).IsRequired();
             builder.Property(p => p.Desconto).HasDefaultValue(0).IsRequired();
         }
