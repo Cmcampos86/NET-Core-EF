@@ -32,7 +32,7 @@ EntityFramework/Curso/CursoEFCore/
 
 ## Como rodar
 
-1. Ajuste a connection string em `appsettings.json`, se precisar. O padrão é `localhost` com autenticação do Windows; para SQL Express, use `localhost\\SQLEXPRESS` (no JSON a barra é dupla).
+1. A connection string fica em `appsettings.json`: servidor `NOTEBOOKCM` com autenticação do Windows. Em outro PC, troque o `Data Source` (`localhost` serve para a instância padrão); para SQL Express, use `localhost\\SQLEXPRESS` (no JSON a barra é dupla).
 2. Rode o projeto (F5 no Visual Studio). Vai aparecer um menu:
    ```
    === Curso EF Core ===
