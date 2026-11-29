@@ -6,20 +6,60 @@ namespace CursoEFCore
 {
     class Program
     {
+        private record Opcao(string Descricao, Action Executar);
+
         static void Main(string[] args)
         {
-            // Teoria: docs/05-migrations.md#aplicar-via-código-só-desenvolvimento
-            //using var db = new CursoEFCore.Data.ApplicationContext();
-            //db.Database.Migrate();
-            //var existe = db.Database.GetPendingMigrations().Any();
+            var opcoes = new[]
+            {
+                new Opcao("Aplicar migrations pendentes", AplicarMigrations),
+                new Opcao("Inserir dados", InserirDados),
+                new Opcao("Inserir dados em massa", InserirDadosEmMassa),
+                new Opcao("Consultar dados", ConsultarDados),
+                new Opcao("Cadastrar pedido", CadastrarPedido),
+                new Opcao("Consultar pedido (carregamento adiantado)", ConsultarPedidoCarregamentoAdiantado),
+                new Opcao("Atualizar dados", AtualizarDados),
+                new Opcao("Remover registro", RemoverRegistro),
+            };
 
-            //InserirDados();
-            //InserirDadosEmMassa();
-            //ConsultarDados();
-            //CadastrarPedido();
-            //ConsultarPedidoCarregamentoAdiantado();
-            //AtualizarDados();
-            RemoverRegistro();
+            while (true)
+            {
+                Console.WriteLine();
+                Console.WriteLine("=== Curso EF Core ===");
+                for (int i = 0; i < opcoes.Length; i++)
+                    Console.WriteLine($"{i + 1} - {opcoes[i].Descricao}");
+                Console.WriteLine("0 - Sair");
+                Console.Write("Opção: ");
+
+                var entrada = Console.ReadLine();
+                if (entrada is null || entrada == "0")
+                    break;
+
+                if (!int.TryParse(entrada, out var numero) || numero < 1 || numero > opcoes.Length)
+                {
+                    Console.WriteLine("Opção inválida.");
+                    continue;
+                }
+
+                try
+                {
+                    opcoes[numero - 1].Executar();
+                    Console.WriteLine("Concluído.");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Erro: {ex.GetBaseException().Message}");
+                }
+            }
+        }
+
+        // Teoria: docs/05-migrations.md#aplicar-via-código-só-desenvolvimento
+        private static void AplicarMigrations()
+        {
+            using var db = new Data.ApplicationContext();
+            var pendentes = db.Database.GetPendingMigrations().ToList();
+            Console.WriteLine($"Migrations pendentes: {pendentes.Count}");
+            db.Database.Migrate();
         }
 
         // Teoria: docs/06-crud.md#inserir

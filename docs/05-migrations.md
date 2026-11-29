@@ -38,6 +38,7 @@ Gerar o script é necessário quando **não há acesso ao banco de produção**.
 O **idempotente** envolve cada migration num `IF NOT EXISTS (SELECT * FROM [curso_ef_core] WHERE [MigrationId] = ...)`. Assim, pode ser executado mais de uma vez sem erro: a validação é feita com base na migration registrada na tabela de histórico.
 
 ## Aplicar via código (só desenvolvimento)
+No projeto, é a **opção 1 do menu** (`AplicarMigrations` em `Program.cs`).
 
 ```csharp
 using var db = new ApplicationContext();

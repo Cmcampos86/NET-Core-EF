@@ -1,6 +1,6 @@
 # 6. CRUD
 
-[← Índice](../README.md) · Código: [`Program.cs`](../EntityFramework/Curso/CursoEFCore/Program.cs). Descomente o método no `Main` para testar.
+[← Índice](../README.md) · Código: [`Program.cs`](../EntityFramework/Curso/CursoEFCore/Program.cs). Rode o projeto e escolha o exemplo no menu.
 
 Nada vai para o banco até chamar **`db.SaveChanges()`**, que retorna a quantidade de registros afetados.
 

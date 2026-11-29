@@ -1,5 +1,6 @@
 using CursoEFCore.Domain;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
 namespace CursoEFCore.Data
@@ -8,6 +9,13 @@ namespace CursoEFCore.Data
     public class ApplicationContext : DbContext
     {
         private static readonly ILoggerFactory _logger = LoggerFactory.Create(p=>p.AddConsole());
+
+        private static readonly string _connectionString = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json", optional: false)
+            .Build()
+            .GetConnectionString("CursoEFCore")
+            ?? throw new InvalidOperationException("Connection string 'CursoEFCore' não encontrada no appsettings.json");
 
         public DbSet<Pedido> Pedidos { get; set; }
         public DbSet<Produto> Produtos { get; set; }
@@ -18,7 +26,7 @@ namespace CursoEFCore.Data
             optionsBuilder
                 .UseLoggerFactory(_logger)
                 .EnableSensitiveDataLogging()
-                .UseSqlServer("Data source=DESKTOP-3VQHJTB;Initial Catalog=CursoEFCore;Integrated Security=true;TrustServerCertificate=True",
+                .UseSqlServer(_connectionString,
                  p => p.EnableRetryOnFailure(
                      maxRetryCount: 2,
                      maxRetryDelay: TimeSpan.FromSeconds(5),

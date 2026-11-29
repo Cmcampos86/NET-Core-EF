@@ -18,7 +18,8 @@ A teoria fica em `docs/`, e o código em `EntityFramework/Curso/` mostra cada co
 
 ```
 EntityFramework/Curso/CursoEFCore/
-├─ Program.cs                  → exemplos de CRUD ............ docs/06-crud.md
+├─ Program.cs                  → menu + exemplos de CRUD ..... docs/06-crud.md
+├─ appsettings.json            → connection string
 ├─ Data/
 │  ├─ ApplicationContext.cs    → DbContext ................... docs/03-dbcontext.md
 │  └─ Configurations/*.cs      → Fluent API .................. docs/04-mapeamento.md
@@ -31,6 +32,15 @@ EntityFramework/Curso/CursoEFCore/
 
 ## Como rodar
 
-1. Ajuste a connection string em `Data/ApplicationContext.cs` (o `Data source` aponta para a máquina onde o curso foi feito).
-2. Crie o banco: `dotnet ef database update -p EntityFramework/Curso/CursoEFCore/CursoEFCore.csproj`
-3. Em `Program.cs`, descomente o método que quer testar dentro do `Main` e rode o projeto.
+1. Ajuste a connection string em `appsettings.json`, se precisar. O padrão é `localhost` com autenticação do Windows; para SQL Express, use `localhost\\SQLEXPRESS` (no JSON a barra é dupla).
+2. Rode o projeto (F5 no Visual Studio). Vai aparecer um menu:
+   ```
+   === Curso EF Core ===
+   1 - Aplicar migrations pendentes   ← rode este primeiro: cria o banco
+   2 - Inserir dados
+   ...
+   0 - Sair
+   ```
+3. Escolha o exemplo pelo número. O SQL gerado pelo EF aparece no console.
+
+> Os exemplos de atualizar e remover usam IDs fixos (`Id = 1` e `Id = 3`). Se o registro não existir, o menu mostra o erro e continua.

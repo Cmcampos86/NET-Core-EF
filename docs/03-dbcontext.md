@@ -14,7 +14,7 @@ Cada `DbSet<T>` representa uma tabela no contexto. `PedidoItem` não tem `DbSet`
 
 | Configuração | O que faz |
 |--------------|-----------|
-| `UseSqlServer("...")` | Define a connection string |
+| `UseSqlServer(_connectionString)` | Define a connection string, lida do `appsettings.json` (chave `ConnectionStrings:CursoEFCore`) |
 | `TrustServerCertificate=True` | Foi necessário incluir. A partir do `Microsoft.Data.SqlClient` 4.0 a conexão é criptografada por padrão e exige um certificado confiável. Em banco local, isso libera o certificado autoassinado. |
 | `UseLoggerFactory(_logger)` | Define qual log será usado. Aqui é o console, que mostra o SQL gerado. |
 | `EnableSensitiveDataLogging()` | Mostra no log o **valor de cada parâmetro**. Use só em desenvolvimento. |
